@@ -1,0 +1,7 @@
+langchain==0.3.27
+langchain-core==0.3.79
+langchain-google-genai==2.0.10
+langgraph==0.2.74
+langsmith==0.3.45
+streamlit==1.40.2
+python-dotenv==1.0.1

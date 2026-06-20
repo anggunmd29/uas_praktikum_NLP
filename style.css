@@ -1,0 +1,538 @@
+/* ========================================
+   SKINCARE CONSULTANT - DARK ELEGANT THEME
+   Tema: Dark Pink/Rose Gold - No White
+   ======================================== */
+
+/* ---------- IMPORT FONTS ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  /* Primary - Dark Pink to Rose Gold */
+  --primary-1: #FF7EB3;
+  --primary-2: #D4508C;
+  --primary-3: #A8386E;
+  --primary-4: #7A2650;
+  --primary-5: #4D1832;
+  --primary-gradient: linear-gradient(135deg, #FF7EB3 0%, #D4508C 50%, #A8386E 100%);
+  --primary-gradient-dark: linear-gradient(135deg, #A8386E 0%, #7A2650 50%, #4D1832 100%);
+  
+  /* Secondary - Soft Rose */
+  --secondary-1: #E8A0BF;
+  --secondary-2: #D480A6;
+  --secondary-3: #B85C85;
+  
+  /* Accent - Warm Gold/Rose Gold */
+  --accent: #E8B4A0;
+  --accent-light: #D4A08A;
+  --accent-gold: #C9A87C;
+  
+  /* Neutrals - Dark theme */
+  --bg-primary: #1A0D14;
+  --bg-secondary: #26131C;
+  --bg-tertiary: #331A26;
+  --bg-card: #2D1622;
+  --bg-hover: #3D1F2E;
+  
+  --text-primary: #F5E6ED;
+  --text-secondary: #E8D0DD;
+  --text-muted: #C4A3B6;
+  --text-dim: #A08094;
+  
+  --border-light: rgba(255, 126, 179, 0.15);
+  --border-medium: rgba(255, 126, 179, 0.25);
+  --border-strong: rgba(255, 126, 179, 0.4);
+  
+  /* Semantic */
+  --success: #7BC8A4;
+  --success-bg: rgba(123, 200, 164, 0.15);
+  --warning: #F5C67F;
+  --warning-bg: rgba(245, 198, 127, 0.15);
+  --error: #E88A8A;
+  --error-bg: rgba(232, 138, 138, 0.15);
+  --info: #8BB8D4;
+  --info-bg: rgba(139, 184, 212, 0.15);
+  
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Playfair Display', serif;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  
+  /* Shadows - Dark mode */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-strong: 0 16px 60px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 60px rgba(255, 126, 179, 0.15);
+  --shadow-inner: inset 0 2px 4px rgba(255, 255, 255, 0.05);
+  
+  /* Transitions */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- RESET & BASE ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(255, 126, 179, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(212, 80, 140, 0.05) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* ---------- STREAMLIT CUSTOMIZATION ---------- */
+/* Main container */
+.stApp {
+  background: transparent;
+}
+
+/* Main content area */
+.main > div {
+  padding: 2rem 1rem !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+}
+
+/* Block container */
+.block-container {
+  padding-top: 2rem !important;
+  padding-bottom: 2rem !important;
+  max-width: 800px !important;
+  overflow-x: hidden !important;
+}
+
+/* ---------- HEADER / TITLE ---------- */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem !important;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem !important;
+  letter-spacing: -0.02em;
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 2px 20px rgba(255, 126, 179, 0.2));
+}
+
+h1::after {
+  content: '✨';
+  position: absolute;
+  right: -3.5rem;
+  top: -0.5rem;
+  font-size: 2rem;
+  -webkit-text-fill-color: initial;
+}
+
+/* Caption / Subtitle */
+.stCaption {
+  font-size: 1.1rem !important;
+  color: var(--text-secondary) !important;
+  background: var(--bg-secondary);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-top: 0.5rem !important;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-light);
+  word-wrap: break-word !important;
+}
+
+/* ---------- INFO BOX ---------- */
+.stAlert {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border-light) !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: 1.5rem 0 !important;
+  background: var(--bg-secondary) !important;
+  border-left: 4px solid var(--primary-1) !important;
+  box-shadow: var(--shadow-soft);
+  word-wrap: break-word !important;
+}
+
+.stAlert .stAlertIcon {
+  color: var(--primary-1) !important;
+}
+
+.stAlert .stMarkdown {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------- CHAT MESSAGES ---------- */
+
+/* Container chat message */
+[data-testid="chatMessage"] {
+    padding: 0.75rem 1.25rem !important;
+    border-radius: var(--radius-lg) !important;
+    margin-bottom: 1rem !important;
+    max-width: 85% !important;
+
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    white-space: pre-wrap !important;
+
+    border: 1px solid var(--border-light);
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+/* User Message */
+[data-testid="chatMessage"][data-role="user"] {
+    background: var(--primary-gradient-dark) !important;
+    color: var(--text-primary) !important;
+
+    margin-left: auto !important;
+    margin-right: 0 !important;
+
+    border-bottom-right-radius: var(--radius-sm) !important;
+    border-color: var(--border-medium) !important;
+
+    box-shadow: var(--shadow-medium),
+                var(--shadow-glow);
+}
+
+/* Assistant Message */
+[data-testid="chatMessage"][data-role="assistant"] {
+    background: var(--bg-card) !important;
+    color: var(--text-secondary) !important;
+
+    margin-right: auto !important;
+    margin-left: 0 !important;
+
+    border-bottom-left-radius: var(--radius-sm) !important;
+
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-light);
+}
+
+/* Content */
+[data-testid="stChatMessageContent"] {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+
+    white-space: normal !important;
+}
+
+/* Markdown */
+[data-testid="stChatMessageContent"] p,
+[data-testid="stChatMessageContent"] div,
+[data-testid="stChatMessageContent"] span {
+    width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+/* ---------- CHAT INPUT ---------- */
+[data-testid="stChatInput"] {
+  border-radius: var(--radius-full) !important;
+  border: 2px solid var(--border-medium) !important;
+  padding: 0.5rem 1.5rem !important;
+  background: var(--bg-secondary) !important;
+  box-shadow: var(--shadow-soft);
+  transition: all var(--transition-base);
+  position: sticky !important;
+  bottom: 0 !important;
+  background-color: var(--bg-primary) !important;
+  margin-top: 1rem !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--primary-1) !important;
+  box-shadow: 0 0 0 4px rgba(255, 126, 179, 0.1), var(--shadow-medium);
+}
+
+[data-testid="stChatInput"] textarea {
+  font-family: var(--font-primary) !important;
+  color: var(--text-primary) !important;
+  padding-right: 2.5rem !important;
+  background: transparent !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--text-dim) !important;
+}
+
+[data-testid="stChatInput"] button {
+  background: var(--primary-gradient) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-full) !important;
+  padding: 0.5rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all var(--transition-base);
+}
+
+[data-testid="stChatInput"] button:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ---------- SPINNER ---------- */
+.stSpinner {
+  text-align: center !important;
+  padding: 2rem !important;
+}
+
+.stSpinner > div {
+  border-color: var(--primary-1) !important;
+  border-top-color: transparent !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.stSpinner + div {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  margin-top: 1rem !important;
+}
+
+/* ---------- SIDEBAR ---------- */
+section[data-testid="stSidebar"] {
+  background: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-light);
+  padding: 2rem 1.5rem !important;
+}
+
+section[data-testid="stSidebar"] h1 {
+  font-size: 1.5rem !important;
+  -webkit-text-fill-color: var(--text-primary);
+  background: none;
+}
+
+section[data-testid="stSidebar"] h1::after {
+  display: none;
+}
+
+section[data-testid="stSidebar"] .stMarkdown {
+  color: var(--text-secondary) !important;
+}
+
+section[data-testid="stSidebar"] .stDivider {
+  margin: 1.5rem 0 !important;
+  border-color: var(--border-light) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown strong {
+  color: var(--primary-1) !important;
+}
+
+/* Sidebar button */
+section[data-testid="stSidebar"] .stButton button {
+  width: 100% !important;
+  background: var(--primary-gradient) !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  border-radius: var(--radius-full) !important;
+  padding: 0.75rem !important;
+  font-weight: 600 !important;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-soft);
+}
+
+section[data-testid="stSidebar"] .stButton button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium), var(--shadow-glow);
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-gradient);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- DECORATIVE ELEMENTS ---------- */
+/* Floating background decorations */
+body::before,
+body::after {
+  content: '🌸';
+  position: fixed;
+  font-size: 4rem;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  top: 10%;
+  left: 5%;
+  animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+  content: '🧴';
+  bottom: 10%;
+  right: 5%;
+  font-size: 5rem;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+/* ---------- FIX: Prevent text overflow ---------- */
+.stMarkdown {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.stMarkdown p {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* ---------- FIX: Chat container ---------- */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- FIX: Message content ---------- */
+[data-testid="stChatMessageContent"] {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  max-width: 100% !important;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .main > div {
+    padding: 1rem 0.5rem !important;
+  }
+  
+  .block-container {
+    padding: 1rem 0.5rem !important;
+  }
+  
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  h1::after {
+    right: -2.5rem;
+    font-size: 1.5rem;
+  }
+  
+  .stCaption {
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1rem;
+  }
+  
+  [data-testid="chatMessage"] {
+    max-width: 95% !important;
+    padding: 0.6rem 1rem !important;
+  }
+  
+  section[data-testid="stSidebar"] {
+    padding: 1rem !important;
+  }
+  
+  body::before,
+  body::after {
+    font-size: 2.5rem;
+  }
+  
+  [data-testid="stChatInput"] {
+    padding: 0.3rem 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem !important;
+  }
+  
+  h1::after {
+    display: none;
+  }
+  
+  .stAlert {
+    padding: 1rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* ---------- PRINT STYLE ---------- */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  [data-testid="chatMessage"] {
+    break-inside: avoid;
+    background: #f5f5f5 !important;
+    color: black !important;
+  }
+  
+  [data-testid="chatMessage"][data-role="user"] {
+    background: #e0e0e0 !important;
+  }
+}
